@@ -10,7 +10,7 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
-    <link rel="stylesheet" href="./CSS/homepagina.css">
+    <link rel="stylesheet" href="../CSS/homepagina.css">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
     <section class="studenten">
 
         <div class="student">
-            <img src="./IMG/placeholder.jpeg" alt="Lotte">
+            <img src="../IMG/placeholder.jpeg" alt="Lotte">
             <h2>Lotte</h2>
             <div class="balk">
                 <div class="percentage" style="width: 70%;"></div>
@@ -34,7 +34,7 @@
         </div>
 
         <div class="student">
-            <img src="./IMG/placeholder.jpeg" alt="Daan">
+            <img src="../IMG/placeholder.jpeg" alt="Daan">
             <h2>Daan</h2>
             <div class="balk">
                 <div class="percentage" style="width: 40%;"></div>
@@ -42,7 +42,7 @@
         </div>
 
         <div class="student">
-            <img src="./IMG/placeholder.jpeg" alt="Yara">
+            <img src="../IMG/placeholder.jpeg" alt="Yara">
             <h2>Yara</h2>
             <div class="balk">
                 <div class="percentage" style="width: 90%;"></div>
@@ -50,7 +50,7 @@
         </div>
 
         <div class="student">
-            <img src="./IMG/placeholder.jpeg" alt="Ruben">
+            <img src="../IMG/placeholder.jpeg" alt="Ruben">
             <h2>Ruben</h2>
             <div class="balk">
                 <div class="percentage" style="width: 20%;"></div>
@@ -59,7 +59,7 @@
     </section>
 </main>
 
-<script src="./JS/homepagina.js"></script>
+<script src="../JS/homepagina.js"></script>
 
 </body>
 </html>
