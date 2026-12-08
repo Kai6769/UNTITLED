@@ -1,0 +1,117 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #F2F1ED;
+    color: #3F4E4F;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #8FE605;
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+}
+
+.profiel {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 0 25px;
+}
+
+.melding {
+    border: 3px solid #009DFF;
+    padding: 15px;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 18px 0 10px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #BDBDBD;
+    border-radius: 12px;
+    background: #FAFAFA;
+    font-size: 18px;
+    color: #3F4E4F;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+}
+
+input[type="file"] {
+    font-size: 15px;
+}
+
+.fotos {
+    display: flex;
+    gap: 10px;
+}
+
+.fotos input {
+    width: 33.33%;
+    padding: 10px;
+    font-size: 12px;
+}
+
+button {
+    background: #7F86F3;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 200px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #696FE0;
+}
+
+@media (max-width: 600px) {
+    .profiel {
+        margin: 25px auto;
+        padding: 0 20px;
+    }
+
+    header {
+        padding: 25px 20px;
+    }
+
+    header a {
+        font-size: 20px;
+    }
+
+    .fotos {
+        gap: 5px;
+    }
+
+    .fotos input {
+        min-width: 0;
+    }
+}
