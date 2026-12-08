@@ -74,3 +74,9 @@ main p {
     background-color: #3F4E4F;
     border-radius: 10px;
 }
+
+header a {
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+}

@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 ?>
 
 <!doctype html>
@@ -15,8 +17,20 @@
 <body>
 
 <header>
+
     <h2>GLR Expo</h2>
-    <button id="inloggen">Inloggen</button>
+
+    <?php if (isset($_SESSION["gebruiker"])) { ?>
+
+        <a href="profiel.php">Mijn profiel</a>
+        <a href="uitloggen.php">Uitloggen</a>
+
+    <?php } else { ?>
+
+        <a href="inloggen.php">Inloggen</a>
+
+    <?php } ?>
+
 </header>
 
 <main>
@@ -58,8 +72,5 @@
         </div>
     </section>
 </main>
-
-<script src="../JS/homepagina.js"></script>
-
 </body>
 </html>
