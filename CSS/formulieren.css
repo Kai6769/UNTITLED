@@ -1,0 +1,80 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #F2F1ED;
+    color: #3F4E4F;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #8FE605;
+    padding: 22px 5%;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-size: 28px;
+}
+
+.formulier-pagina {
+    width: 90%;
+    max-width: 430px;
+    margin: 45px auto;
+}
+
+h1 {
+    font-size: 34px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    margin: 17px 0 8px;
+}
+
+input {
+    padding: 14px;
+    border: 2px solid #BDBDBD;
+    border-radius: 10px;
+    font-size: 17px;
+    background: white;
+    color: #3F4E4F;
+}
+
+button {
+    margin-top: 25px;
+    padding: 16px;
+    border: 0;
+    border-radius: 10px;
+    background: #7F86F3;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #696FE0;
+}
+
+a {
+    color: #3F4E4F;
+}
+
+.melding {
+    padding: 12px;
+    background: white;
+    border-radius: 8px;
+}
+
+.fout {
+    color: #a00000;
+}

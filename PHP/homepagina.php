@@ -22,6 +22,7 @@ session_start();
 
     <?php if (isset($_SESSION["gebruiker"])) { ?>
 
+            +
         <a href="profiel.php">Mijn profiel</a>
         <a href="uitloggen.php">Uitloggen</a>
 
