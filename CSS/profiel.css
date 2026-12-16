@@ -19,7 +19,12 @@ header {
 header a {
     color: white;
     text-decoration: none;
-    font-size: 24px;
+    font-size: 22px;
+}
+
+header div {
+    display: flex;
+    gap: 20px;
 }
 
 .profiel {
@@ -31,7 +36,7 @@ header a {
 .melding {
     border: 3px solid #009DFF;
     padding: 15px;
-    font-size: 20px;
+    font-size: 18px;
     margin-bottom: 25px;
 }
 
@@ -52,7 +57,7 @@ input, textarea {
     border: 2px solid #BDBDBD;
     border-radius: 12px;
     background: #FAFAFA;
-    font-size: 18px;
+    font-size: 17px;
     color: #3F4E4F;
 }
 
@@ -63,18 +68,20 @@ textarea {
 }
 
 input[type="file"] {
-    font-size: 15px;
+    font-size: 14px;
 }
 
-.fotos {
+.bestaande-fotos {
     display: flex;
     gap: 10px;
+    margin-top: 15px;
 }
 
-.fotos input {
-    width: 33.33%;
-    padding: 10px;
-    font-size: 12px;
+.bestaande-fotos img {
+    width: 30%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
 }
 
 button {
@@ -82,15 +89,23 @@ button {
     color: white;
     border: none;
     border-radius: 12px;
-    padding: 20px;
-    font-size: 20px;
+    padding: 17px;
+    font-size: 18px;
     font-weight: bold;
-    margin-top: 200px;
+    margin-top: 20px;
     cursor: pointer;
 }
 
 button:hover {
     background: #696FE0;
+}
+
+.fout {
+    color: #a00000;
+}
+
+.goed {
+    color: #247A25;
 }
 
 @media (max-width: 600px) {
@@ -100,18 +115,10 @@ button:hover {
     }
 
     header {
-        padding: 25px 20px;
+        padding: 20px;
     }
 
     header a {
-        font-size: 20px;
-    }
-
-    .fotos {
-        gap: 5px;
-    }
-
-    .fotos input {
-        min-width: 0;
+        font-size: 17px;
     }
 }

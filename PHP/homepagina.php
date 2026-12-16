@@ -1,8 +1,20 @@
+
 <?php
 
-session_start();
+require_once "CONFIG/config.php";
+
+$sql = "SELECT gebruikers.naam, profielen.titel, profielen.beschrijving,
+        (SELECT bestandsnaam FROM profiel_fotos
+         WHERE profiel_fotos.profiel_id = profielen.id
+         LIMIT 1) AS foto
+        FROM profielen
+        INNER JOIN gebruikers ON gebruikers.id = profielen.gebruiker_id
+        WHERE profielen.status = 'goedgekeurd'";
+
+$studenten = $conn->query($sql)->fetchAll();
 
 ?>
+
 
 <!doctype html>
 <html lang="en">
@@ -15,63 +27,61 @@ session_start();
     <link rel="stylesheet" href="../CSS/homepagina.css">
 </head>
 <body>
-
 <header>
 
     <h2>GLR Expo</h2>
 
-    <?php if (isset($_SESSION["gebruiker"])) { ?>
+    <nav>
+        <?php if (isset($_SESSION["gebruiker_id"])) { ?>
 
-            +
-        <a href="profiel.php">Mijn profiel</a>
-        <a href="uitloggen.php">Uitloggen</a>
+            <a href="profiel.php">Mijn profiel</a>
+            <a href="uitloggen.php">Uitloggen</a>
 
-    <?php } else { ?>
+        <?php } else { ?>
 
-        <a href="inloggen.php">Inloggen</a>
+            <a href="inloggen.php">Inloggen</a>
+            <a href="registreren.php">Registreren</a>
 
-    <?php } ?>
+        <?php } ?>
+    </nav>
 
 </header>
 
 <main>
+
     <h1>Expositie 2026</h1>
     <p>Steun een student van GLR Fotografie bij hun expositie.</p>
 
     <section class="studenten">
 
-        <div class="student">
-            <img src="../IMG/placeholder.jpeg" alt="Lotte">
-            <h2>Lotte</h2>
-            <div class="balk">
-                <div class="percentage" style="width: 70%;"></div>
-            </div>
-        </div>
+        <?php if (count($studenten) > 0) { ?>
 
-        <div class="student">
-            <img src="../IMG/placeholder.jpeg" alt="Daan">
-            <h2>Daan</h2>
-            <div class="balk">
-                <div class="percentage" style="width: 40%;"></div>
-            </div>
-        </div>
+            <?php foreach ($studenten as $student) { ?>
 
-        <div class="student">
-            <img src="../IMG/placeholder.jpeg" alt="Yara">
-            <h2>Yara</h2>
-            <div class="balk">
-                <div class="percentage" style="width: 90%;"></div>
-            </div>
-        </div>
+                <div class="student">
 
-        <div class="student">
-            <img src="../IMG/placeholder.jpeg" alt="Ruben">
-            <h2>Ruben</h2>
-            <div class="balk">
-                <div class="percentage" style="width: 20%;"></div>
-            </div>
-        </div>
+                    <?php if ($student["foto"]) { ?>
+                        <img src="../uploads/fotos/<?= rawurlencode($student["foto"]) ?>" alt="Werk van <?= htmlspecialchars($student["naam"]) ?>">
+                    <?php } else { ?>
+                        <img src="../IMG/placeholder.jpeg" alt="Geen foto beschikbaar">
+                    <?php } ?>
+
+                    <h2><?= htmlspecialchars($student["naam"]) ?></h2>
+                    <h3><?= htmlspecialchars($student["titel"]) ?></h3>
+                    <p><?= htmlspecialchars($student["beschrijving"]) ?></p>
+
+                </div>
+
+            <?php } ?>
+
+        <?php } else { ?>
+
+            <p>Er zijn nog geen goedgekeurde exposities.</p>
+
+        <?php } ?>
+
     </section>
+
 </main>
 </body>
 </html>

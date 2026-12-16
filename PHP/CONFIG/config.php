@@ -22,5 +22,8 @@ try {
     exit("Er kon geen verbinding met de database worden gemaakt.");
 }
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 ?>

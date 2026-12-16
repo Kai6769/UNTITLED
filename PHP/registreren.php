@@ -6,34 +6,40 @@ $fout = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $naam = trim($_POST["naam"]);
-    $email = trim($_POST["email"]);
-    $wachtwoord = $_POST["wachtwoord"];
+    $naam = trim($_POST["naam"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $wachtwoord = $_POST["wachtwoord"] ?? "";
 
-    $sql = "SELECT * FROM gebruikers WHERE email = ?";
-    $stmt = $conn->prepare($sql);
-    $stmt->execute([$email]);
+    if ($naam == "" || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($wachtwoord) < 8) {
 
-    if ($stmt->fetch()) {
-        $fout = "Dit e-mailadres bestaat al.";
-    } elseif ($naam == "" || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($wachtwoord) < 8) {
-        $fout = "Controleer je gegevens.";
+        $fout = "Controleer je gegevens. Je wachtwoord moet minimaal 8 tekens hebben.";
+
     } else {
 
-        $wachtwoord = password_hash($wachtwoord, PASSWORD_DEFAULT);
-
-        $sql = "INSERT INTO gebruikers (naam, email, wachtwoord)
-                VALUES (?, ?, ?)";
-
+        $sql = "SELECT id FROM gebruikers WHERE email = ?";
         $stmt = $conn->prepare($sql);
-        $stmt->execute([$naam, $email, $wachtwoord]);
+        $stmt->execute([$email]);
 
-        header("Location: inloggen.php");
-        exit;
+        if ($stmt->fetch()) {
+
+            $fout = "Dit e-mailadres bestaat al.";
+
+        } else {
+
+            $wachtwoord = password_hash($wachtwoord, PASSWORD_DEFAULT);
+
+            $sql = "INSERT INTO gebruikers (naam, email, wachtwoord) VALUES (?, ?, ?)";
+            $stmt = $conn->prepare($sql);
+            $stmt->execute([$naam, $email, $wachtwoord]);
+
+            header("Location: inloggen.php");
+            exit;
+        }
     }
 }
 
 ?>
+
 
 <!doctype html>
 <html lang="en">
@@ -50,22 +56,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <a href="homepagina.php">GLR Expo</a>
 </header>
 
-<main>
+<main class="formulier-pagina">
 
     <h1>Registreren</h1>
 
-    <p><?php echo $fout; ?></p>
+    <?php if ($fout != "") { ?>
+        <p class="melding fout"><?= htmlspecialchars($fout) ?></p>
+    <?php } ?>
 
     <form method="POST">
 
-        <label>Naam</label>
-        <input type="text" name="naam" required>
+        <label for="naam">Naam</label>
+        <input type="text" id="naam" name="naam" required>
 
-        <label>E-mailadres</label>
-        <input type="email" name="email" required>
+        <label for="email">E-mailadres</label>
+        <input type="email" id="email" name="email" required>
 
-        <label>Wachtwoord</label>
-        <input type="password" name="wachtwoord" minlength="8" required>
+        <label for="wachtwoord">Wachtwoord</label>
+        <input type="password" id="wachtwoord" name="wachtwoord" minlength="8" required>
 
         <button type="submit">Registreren</button>
 
