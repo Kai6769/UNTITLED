@@ -1,8 +1,9 @@
+
 <?php
 
 require_once "CONFIG/config.php";
 
-$sql = "SELECT profielen.id, gebruikers.naam, profielen.titel, profielen.beschrijving,
+$sql = "SELECT gebruikers.naam, profielen.titel, profielen.beschrijving,
         (SELECT bestandsnaam FROM profiel_fotos
          WHERE profiel_fotos.profiel_id = profielen.id
          LIMIT 1) AS foto
@@ -27,17 +28,23 @@ $studenten = $conn->query($sql)->fetchAll();
 </head>
 <body>
 <header>
+
     <h2>GLR Expo</h2>
 
     <nav>
         <?php if (isset($_SESSION["gebruiker_id"])) { ?>
+
             <a href="profiel.php">Mijn profiel</a>
             <a href="uitloggen.php">Uitloggen</a>
+
         <?php } else { ?>
+
             <a href="inloggen.php">Inloggen</a>
             <a href="registreren.php">Registreren</a>
+
         <?php } ?>
     </nav>
+
 </header>
 
 <main>
@@ -51,29 +58,19 @@ $studenten = $conn->query($sql)->fetchAll();
 
             <?php foreach ($studenten as $student) { ?>
 
-                <a class="student-link" href="expositie.php?id=<?= $student["id"] ?>">
-                    <article class="student">
+                <div class="student">
 
-                        <?php if ($student["foto"]) { ?>
-                            <img src="../uploads/fotos/<?= rawurlencode($student["foto"]) ?>"
-                                 alt="Werk van <?= htmlspecialchars($student["naam"]) ?>">
-                        <?php } else { ?>
-                            <img src="../IMG/placeholder.jpeg" alt="Geen foto beschikbaar">
-                        <?php } ?>
+                    <?php if ($student["foto"]) { ?>
+                        <img src="../uploads/fotos/<?= rawurlencode($student["foto"]) ?>" alt="Werk van <?= htmlspecialchars($student["naam"]) ?>">
+                    <?php } else { ?>
+                        <img src="../IMG/placeholder.jpeg" alt="Geen foto beschikbaar">
+                    <?php } ?>
 
-                        <div class="student-informatie">
-                            <h2><?= htmlspecialchars($student["naam"]) ?></h2>
-                            <h3><?= htmlspecialchars($student["titel"]) ?></h3>
+                    <h2><?= htmlspecialchars($student["naam"]) ?></h2>
+                    <h3><?= htmlspecialchars($student["titel"]) ?></h3>
+                    <p><?= htmlspecialchars($student["beschrijving"]) ?></p>
 
-                            <p>
-                                <?= htmlspecialchars(mb_strimwidth($student["beschrijving"], 0, 130, "...")) ?>
-                            </p>
-
-                            <span class="lees-meer">Bekijk expositie →</span>
-                        </div>
-
-                    </article>
-                </a>
+                </div>
 
             <?php } ?>
 
@@ -84,6 +81,7 @@ $studenten = $conn->query($sql)->fetchAll();
         <?php } ?>
 
     </section>
+
 </main>
 </body>
 </html>
