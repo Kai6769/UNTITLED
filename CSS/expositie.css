@@ -1,0 +1,83 @@
+.expositie {
+    max-width: 1000px;
+}
+
+.terug {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #3F4E4F;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.terug:hover {
+    text-decoration: underline;
+}
+
+.expositie-tekst {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.kleine-titel {
+    color: #7F86F3;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.expositie-tekst h1 {
+    margin: 10px 0;
+}
+
+.expositie-tekst h2 {
+    font-weight: normal;
+}
+
+.expositie-tekst p {
+    line-height: 1.7;
+}
+
+.expositie-fotos,
+.tegenprestaties {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.foto-overzicht {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.foto-overzicht img {
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: contain;
+    background-color: #F2F1ED;
+    border-radius: 10px;
+}
+
+.tegenprestaties p {
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .foto-overzicht {
+        grid-template-columns: 1fr;
+    }
+
+    .expositie-tekst,
+    .expositie-fotos,
+    .tegenprestaties {
+        padding: 20px;
+    }
+
+    .expositie-tekst h1 {
+        font-size: 32px;
+    }
+}
